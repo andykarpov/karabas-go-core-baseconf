@@ -520,6 +520,7 @@ kg_mcu2 #(
 	.ENABLE_RTC(1),
 	.RTC_SKIP_0D(0),
 	.RTC_SEND_LIMIT(8'hF0),
+	.RTC_FIFO_AW(6),	// 64 writes wait for the mcu: a CMOS block of the BIOS is not lost
 	.ENABLE_AUX(0),
 	.ENABLE_FT(1),
 	.ENABLE_SD2(0)
@@ -574,6 +575,7 @@ kg_mcu2 #(
 	.LD_KIND			(ld_kind),
 	.LD_SLOT			(ld_slot),
 	.LD_SIZE			(),
+	.LD_EXT			(),
 	.LD_START		(),
 	.LD_ACTIVE		(ld_active),
 	.LD_END			(),
@@ -618,6 +620,10 @@ kg_mcu2 #(
 	.FDD_CHNG_REQ	(1'b0),
 	.FDD_CHNG_DS	(2'd0),
 	.IMG_ACTIVE		(),
+
+	.RPC_A(11'd0), .RPC_WE(1'b0), .RPC_WD(8'd0), .RPC_RD(),
+	.HDD_CE(1'b0), .HDD_CMD_REQ(1'b0), .HDD_DAT_REQ(1'b0), .HDD_CDDA_REQ(1'b0), .HDD_DATA_IN(16'd0),
+	.HDD_ADDR(), .HDD_DATA_OUT(), .HDD_WR(), .HDD_STATUS_WR(), .HDD_DATA_WR(), .HDD_DATA_RD(), .HDD_CDDA_WR(),
 
 	.PORT_OUT_DATA	(port_out_data),
 	.PORT_OUT_WR	(port_out_wr),
